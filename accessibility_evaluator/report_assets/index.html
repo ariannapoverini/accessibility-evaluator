@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$heading · $run_id</title>
+  <style>$styles</style>
+</head>
+<body>
+  <a class="skip-link" href="#captures">Skip to page captures</a>
+  <header class="report-header">
+    <div class="container header-content">
+      <div>
+        <p class="product">Accessibility evaluator</p>
+        <h1>$heading</h1>
+        <p class="run">$run_label <span>$run_id</span></p>
+      </div>
+      <a class="export" href="results.csv" download>Download results CSV</a>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="coverage-heading" class="coverage">
+      <h2 id="coverage-heading">Coverage by sector</h2>
+      <dl class="stats">$stats</dl>
+      <p class="scroll-hint">Scroll horizontally to see all coverage columns.</p>
+      <div class="table-wrap coverage-table" role="region" aria-label="Coverage by sector" tabindex="0">
+        <table aria-labelledby="coverage-heading">
+          <thead><tr><th scope="col">Sector</th><th scope="col">Sites attempted</th><th scope="col">Sites with usable pages</th><th scope="col">Pages attempted</th><th scope="col">Usable pages</th><th scope="col">Blocked</th><th scope="col">Missing text</th><th scope="col">Other outcomes</th></tr></thead>
+          <tbody>$sectors</tbody>
+        </table>
+      </div>
+      <p class="muted small">$coverage_note</p>
+    </section>
+    <section class="captures" aria-labelledby="captures-heading" id="captures">
+      <h2 id="captures-heading">Page captures</h2>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="filters">
+            <label for="site-filter">Site <select id="site-filter"><option value="">All sites</option>$sites</select></label>
+            <label for="status-filter">Status <select id="status-filter"><option value="">All statuses</option>$statuses</select></label>
+            <label class="usable-sites-filter"><input type="checkbox" id="usable-sites-only"> Only sites with usable pages</label>
+            <button class="reset" id="reset-filters" type="button" hidden>Clear filters</button>
+          </div>
+          <p class="result-count" id="result-count" role="status">$total of $total captures</p>
+        </div>
+        <p class="scroll-hint capture-scroll-hint">Scroll horizontally to see all metrics.</p>
+        <div class="table-wrap" id="capture-table" role="region" aria-label="Page captures" tabindex="0">
+          <table aria-labelledby="captures-heading" aria-describedby="metric-notes">
+            <thead><tr><th scope="col">Site and page</th><th scope="col">Status</th><th scope="col">HTTP</th><th scope="col">Render wait</th><th scope="col">DOM depth</th><th scope="col">Elements per 100 words</th><th scope="col">Actions per static text node</th></tr></thead>
+            <tbody>$captures</tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty-results" hidden>No captures match the selected filters.</p>
+      </div>
+      <p class="muted small" id="metric-notes">Density uses visible elements and visible words. Interactivity uses counted actionable elements and static text nodes. A dash marks an unavailable measurement.</p>
+    </section>
+  </main>
+  <script>$script</script>
+</body>
+</html>

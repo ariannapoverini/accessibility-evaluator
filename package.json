@@ -1,0 +1,7 @@
+{
+  "name": "accessibility-evaluator",
+  "private": true,
+  "dependencies": {
+    "axe-core": "4.11.1"
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run local website crawls and review captured pages and structural accessibility results.">
+  <title>Accessibility evaluator</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div><div>Accessibility<br> evaluator</div></div>
+    <nav aria-label="Workspace" class="navigation">
+      <a href="#results" data-view="results" aria-current="page"><span class="nav-icon bars" aria-hidden="true"></span>Results</a>
+      <a href="#pages" data-view="pages"><span class="nav-icon sheets" aria-hidden="true"></span>Captured pages</a>
+      <a href="#crawls" data-view="crawls"><span class="nav-icon history" aria-hidden="true"></span>Crawls</a>
+    </nav>
+    <div class="local">Local workspace</div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button class="primary" type="button" data-new-crawl>New crawl</button>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="alert" id="app-error" role="alert" hidden></p>
+      <section id="results" data-panel aria-labelledby="results-heading">
+        <div class="section-heading"><div><h1 id="results-heading">Results overview</h1><p class="secondary">One result per website, selected by usable page count. Ties go to the most recent crawl.</p></div></div>
+        <div id="results-content" hidden>
+          <dl id="stats" class="stats"></dl>
+          <div class="overview">
+            <section class="surface" aria-labelledby="coverage-heading">
+              <div class="surface-heading"><h2 id="coverage-heading">Coverage by sector</h2><p>Outcomes for attempted pages</p></div>
+              <div id="coverage" class="coverage"></div>
+              <div class="legend" aria-label="Coverage legend"><span><i class="ok"></i>Usable</span><span><i class="attention"></i>Missing text</span><span><i class="bad"></i>Blocked</span><span><i class="neutral"></i>Other</span></div>
+            </section>
+            <section class="surface" aria-labelledby="metrics-heading">
+              <div class="surface-heading"><h2 id="metrics-heading">Median structural metrics</h2><p>Each website with a recorded median counts equally</p></div>
+              <dl id="medians" class="medians"></dl>
+            </section>
+          </div>
+          <section class="surface results-table" aria-labelledby="measurements-heading">
+            <div class="table-heading"><div><h2 id="measurements-heading">Website measurements</h2><p id="measurement-note"></p></div><a class="button" href="/api/aggregate/export">Download website CSV</a></div>
+            <div class="filters">
+              <label for="results-search">Search websites<input type="search" id="results-search" placeholder="Name or domain"></label>
+              <label for="sector-filter">Sector<select id="sector-filter"><option value="">All sectors</option></select></label>
+              <label for="status-filter">Status<select id="status-filter"><option value="">All statuses</option><option value="ok">Has usable pages</option><option value="unavailable">No usable pages</option></select></label>
+              <label for="measurement-group">Measures<select id="measurement-group"><option value="structure">Structure</option><option value="readability">Readability</option><option value="audit">WCAG audit</option><option value="score">Cognitive Efficiency</option></select></label>
+              <label class="usable-sites-filter"><input type="checkbox" id="usable-sites-only"> Only sites with usable pages</label>
+              <span class="filter-count" id="result-count" role="status"></span>
+            </div>
+            <section class="sector-comparison" aria-labelledby="sector-comparison-heading">
+              <div class="sector-comparison-heading">
+                <h3 id="sector-comparison-heading">Public vs private sites</h3>
+                <p>Public means e-government and private means e-commerce. Each site with a value contributes equally to its sector median.</p>
+              </div>
+              <div id="sector-chart" class="sector-chart"></div>
+              <p id="sector-chart-empty" class="sector-chart-empty" hidden>No sector measurements match these filters.</p>
+            </section>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Website measurements">
+              <table id="measurement-table"><thead><tr id="measurement-columns"></tr></thead><tbody id="measurement-rows"></tbody></table>
+            </div>
+            <p class="empty" id="no-results" hidden>No websites match these filters.</p>
+          </section>
+        </div>
+        <div class="surface empty" id="results-empty" hidden></div>
+      </section>
+
+      <section id="pages" data-panel aria-labelledby="pages-heading" hidden>
+        <div class="section-heading"><div><h1 id="pages-heading">Captured pages</h1><p class="secondary">Review screenshots, extracted text, and saved HTML.</p></div></div>
+        <div class="page-toolbar">
+          <label for="page-search">Search pages<input type="search" id="page-search" placeholder="Title, site or URL"></label>
+          <label for="page-website">Website<select id="page-website"><option value="">All websites</option></select></label>
+          <span id="page-count" role="status"></span>
+        </div>
+        <div id="page-grid" class="page-grid"></div>
+        <p id="pages-empty" class="surface empty" hidden>No captured pages match this view.</p>
+      </section>
+
+      <section id="crawls" data-panel aria-labelledby="crawls-heading" hidden>
+        <div class="section-heading"><div><h1 id="crawls-heading">Crawls</h1><p class="secondary">Check progress and open previous runs.</p></div></div>
+        <p class="alert" id="crawl-history-error" role="alert" hidden></p>
+        <div class="surface" id="live" hidden></div>
+        <section class="surface results-table" id="run-details" aria-labelledby="run-heading" hidden>
+          <div class="table-heading">
+            <div><h2 id="run-heading" tabindex="-1">Crawl details</h2><p id="run-summary"></p></div>
+            <a class="button" id="run-export" href="/api/export" hidden>Download crawl CSV</a>
+          </div>
+          <p class="alert run-error" id="run-error" role="alert" hidden></p>
+          <div class="table-scroll" id="run-table" tabindex="0" role="region" aria-label="Crawl page measurements" hidden>
+            <table><thead><tr><th scope="col">Page</th><th scope="col">Outcome</th><th scope="col">HTTP</th><th scope="col">DOM depth</th><th scope="col">Elements per 100 words</th><th scope="col">Actions per static text node</th></tr></thead><tbody id="run-rows"></tbody></table>
+          </div>
+          <p class="empty" id="run-empty" hidden></p>
+        </section>
+        <section class="surface history-table" aria-labelledby="history-heading">
+          <div class="surface-heading"><h2 id="history-heading">Run history</h2></div>
+          <div class="table-scroll" role="region" aria-label="Run history" tabindex="0">
+            <table><thead><tr><th scope="col">Run</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col">Pages recorded</th></tr></thead><tbody id="history-rows"></tbody></table>
+          </div>
+          <p id="history-empty" class="empty" hidden>No crawl runs yet.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="crawl-dialog" aria-labelledby="crawl-title">
+    <form id="crawl-form">
+      <div class="dialog-heading"><div><h2 id="crawl-title">New crawl</h2><p>Choose the pages to capture in a new run.</p></div><button class="icon-button" type="button" data-close aria-label="Close new crawl">×</button></div>
+      <div class="form-body">
+        <label for="crawl-mode">Source<select id="crawl-mode" name="mode" autofocus><option value="url">A website URL</option><option value="pilot">Pilot sites</option><option value="inventory">Study inventory</option></select></label>
+        <label for="crawl-url" id="url-field">Website URL<input name="url" id="crawl-url" type="url" placeholder="https://example.org" required></label>
+        <label for="crawl-sector" id="sector-field" hidden>Sector<select name="sector" id="crawl-sector"><option value="">All sectors</option><option value="government">E-government</option><option value="commerce">E-commerce</option></select></label>
+        <p class="secondary" id="crawl-scope" aria-live="polite"></p>
+        <label for="crawl-name">Run name <span class="optional">Optional</span><input name="name" id="crawl-name" maxlength="80" placeholder="Example: November pilot"></label>
+        <div class="form-columns">
+          <label for="page-limit">Pages per site<select name="page_limit" id="page-limit"><option value="1">1 page</option><option value="2" selected>Up to 2 pages</option><option value="3">Up to 3 pages</option><option value="4">Up to 4 pages</option><option value="5">Up to 5 pages</option></select></label>
+          <label for="render-wait">Render wait (seconds)<input name="wait_seconds" id="render-wait" type="number" min="0" max="15" step="0.5" value="3" required></label>
+        </div>
+        <p id="crawl-error" class="alert" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions"><button class="button" type="button" data-close>Cancel</button><button class="primary" id="start-crawl" type="submit">Start crawl</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="page-dialog" class="inspector" aria-labelledby="inspector-title">
+    <div class="dialog-heading"><div><p class="eyebrow" id="inspector-context"></p><h2 id="inspector-title">Capture details</h2></div><button class="icon-button" type="button" data-close aria-label="Close capture details" autofocus>×</button></div>
+    <div id="inspector-body" class="inspector-body"></div>
+  </dialog>
+</body>
+</html>

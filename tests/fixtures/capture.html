@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Capture fixture</title>
+    <script>
+        addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                const button = document.createElement("button");
+                button.textContent = "Continue";
+                document.querySelector("main").appendChild(button);
+            }, 150);
+        });
+    </script>
+</head>
+<body>
+    <main>
+        <section><p>Read the guide.</p></section>
+        <button hidden>Hidden action</button>
+    </main>
+</body>
+</html>

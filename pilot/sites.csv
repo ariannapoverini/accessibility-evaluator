@@ -1,0 +1,11 @@
+site_id,sector,organisation,market,seed_url,language,scope_path,selection_source,tranco_rank
+gov-ie,government,Government of Ireland,IE,https://www.gov.ie/en/,en,/en,https://www.gov.ie/en/about-govie/,
+lifeindenmark,government,Danish Agency for Digital Government,DK,https://lifeindenmark.borger.dk/,en,/,https://en.digst.dk/digital-services/borgerdk-national-citizen-portal/lifeindenmarkdk/,
+netherlandsworldwide,government,Netherlands Ministry of Foreign Affairs,NL,https://www.netherlandsworldwide.nl/,en,/,https://www.netherlandsworldwide.nl/about-netherlands-worldwide,
+suomi,government,Digital and Population Data Services Agency,FI,https://www.suomi.fi/frontpage,en,/,https://reforms-investments.ec.europa.eu/document/download/066285bb-b9b5-472e-ae03-d637d63f3d29_sl?filename=Comparative_Analysis_Report-updated.pdf,
+eesti,government,Estonian State Portal,EE,https://www.eesti.ee/en/avaleht-eraisik,en,/en,https://reforms-investments.ec.europa.eu/document/download/066285bb-b9b5-472e-ae03-d637d63f3d29_sl?filename=Comparative_Analysis_Report-updated.pdf,
+ikea-ie,commerce,IKEA Ireland,IE,https://www.ikea.com/ie/en/,en,/ie/en,https://tranco-list.eu/list/L5KW4,634
+decathlon-ie,commerce,Decathlon Sports Ireland,IE,https://www.decathlon.ie/,en,/,https://tranco-list.eu/list/L5KW4,63548
+action-nl,commerce,Action Netherlands,NL,https://shop.action.com/nl-nl,nl,/nl-nl,https://tranco-list.eu/list/L5KW4,1411
+fnac-fr,commerce,Fnac,FR,https://www.fnac.com/,fr,/,https://tranco-list.eu/list/L5KW4,4270
+zalando-de,commerce,Zalando SE,DE,https://en.zalando.de/,en,/,https://tranco-list.eu/list/L5KW4,3056

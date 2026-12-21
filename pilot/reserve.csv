@@ -1,0 +1,5 @@
+site_id,sector,organisation,market,seed_url,language,scope_path,selection_source,tranco_rank
+coolblue-nl,commerce,Coolblue,NL,https://www.coolblue.nl/en,en,/en,https://tranco-list.eu/list/L5KW4,13928
+lego-ie,commerce,LEGO System A/S,IE,https://www.lego.com/en-ie,en,/en-ie,https://tranco-list.eu/list/L5KW4,2184
+thomann-ie,commerce,Thomann,IE,https://www.thomann.ie/,en,/,https://tranco-list.eu/list/L5KW4,162700
+hm-ie,commerce,H&M,IE,https://www2.hm.com/en_ie/index.html,en,/en_ie,https://tranco-list.eu/list/L5KW4,962
